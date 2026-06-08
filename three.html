@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="gu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>મહિલા પરાયણ ૨૦૨૬ - BAPS Swaminarayan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;900&family=Noto+Serif+Gujarati:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #1a0a00;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 6px;
+        font-family: "Noto Sans Gujarati", sans-serif;
+      }
+
+      .poster {
+        width: 760px;
+        background: linear-gradient(
+          180deg,
+          #4a1a00 0%,
+          #7a2e00 8%,
+          #c45a00 15%,
+          #e8850a 22%,
+          #f5a623 30%,
+          #ffd070 38%,
+          #fff4cc 44%,
+          #fffbee 50%,
+          #fff8e1 56%,
+          #ffeaa0 62%,
+          #f5c842 70%,
+          #e8a010 78%,
+          #c45a00 88%,
+          #7a2e00 94%,
+          #4a1a00 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .poster::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border: 2.5px solid #b8860b;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .poster::after {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid #daa520;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .lotus-bg {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+            ellipse 120px 80px at 50% 50%,
+            rgba(218, 165, 32, 0.08) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 200, 50, 0.05) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 200, 50, 0.05) 0%,
+            transparent 40%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+      .content {
+        position: relative;
+        z-index: 2;
+        padding: 14px 20px 10px;
+      }
+
+      /* BAPS Header */
+      .baps-header {
+        text-align: center;
+        margin-bottom: 6px;
+      }
+      .baps-logo-text {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        background: linear-gradient(
+          135deg,
+          #8b4500,
+          #daa520,
+          #b8860b,
+          #ffd700,
+          #8b4500
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Two column layout: circles left, title right */
+      .top-section {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      /* 5 Circles stacked vertically */
+      .circles-col {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .circle-frame {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 2px solid #daa520;
+        box-shadow: 0 0 0 1.5px #b8860b, 0 0 8px rgba(218, 165, 32, 0.5);
+        overflow: hidden;
+        background: linear-gradient(135deg, #fff8e1, #ffd070);
+        flex-shrink: 0;
+      }
+      .circle-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      /* Main image right of circles */
+      .top-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .top-main-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+        border: 3px solid #daa520;
+        border-radius: 6px;
+        box-shadow: 0 0 0 1.5px #b8860b, 0 0 14px rgba(218, 165, 32, 0.4);
+      }
+
+      /* Title inline */
+      .poster-title {
+        text-align: center;
+      }
+      .title-ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 2px;
+      }
+      .title-ornament span {
+        height: 1.5px;
+        width: 60px;
+        background: linear-gradient(90deg, transparent, #daa520, transparent);
+      }
+      .title-ornament .lotus-icon {
+        font-size: 16px;
+        color: #daa520;
+      }
+      .main-title {
+        font-family: "Noto Serif Gujarati", serif;
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: 1px;
+        color: #7a0000;
+        text-shadow: 0 1px 0 rgba(255, 200, 100, 0.4),
+          0 2px 6px rgba(120, 0, 0, 0.25);
+        display: block;
+      }
+      .title-year {
+        font-family: "Noto Serif Gujarati", serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: #7a0000;
+        text-shadow: 0 1px 0 rgba(255, 200, 100, 0.4),
+          0 2px 6px rgba(120, 0, 0, 0.25);
+        display: block;
+      }
+
+      /* Divider */
+      .gold-divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0;
+      }
+      .gold-divider .line {
+        flex: 1;
+        height: 1.5px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #daa520 20%,
+          #ffd700 50%,
+          #daa520 80%,
+          transparent
+        );
+      }
+      .gold-divider .diamond {
+        width: 6px;
+        height: 6px;
+        background: #daa520;
+        transform: rotate(45deg);
+      }
+
+      /* Anand text */
+      .anand-text {
+        text-align: center;
+        font-family: "Noto Serif Gujarati", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #8b1a1a;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+
+      /* Announcement */
+      .announcement-box {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 69, 0, 0.12),
+          rgba(218, 165, 32, 0.15),
+          rgba(139, 69, 0, 0.12)
+        );
+        border: 1.5px solid #daa520;
+        border-radius: 7px;
+        padding: 8px 14px;
+        margin-bottom: 8px;
+        box-shadow: inset 0 0 14px rgba(218, 165, 32, 0.1);
+      }
+      .announcement-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #3d1a00;
+        text-align: center;
+        font-weight: 500;
+      }
+      .invitation-text {
+        font-size: 13px;
+        color: #5a2a00;
+        text-align: center;
+        margin-top: 5px;
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      /* Bottom section: event details left, day cards right */
+      .bottom-section {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px;
+        align-items: stretch;
+      }
+
+      /* Event Details */
+      .event-details-box {
+        background: linear-gradient(
+          135deg,
+          rgba(90, 20, 0, 0.9),
+          rgba(120, 40, 0, 0.85)
+        );
+        border: 2px solid #daa520;
+        border-radius: 8px;
+        padding: 10px 12px;
+        box-shadow: 0 0 14px rgba(218, 165, 32, 0.3);
+        flex: 0 0 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+      }
+      .event-detail-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(218, 165, 32, 0.25);
+      }
+      .event-detail-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .event-icon {
+        font-size: 18px;
+        min-width: 24px;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .event-label {
+        font-size: 11px;
+        color: #ffd700;
+        font-weight: 600;
+        display: block;
+        letter-spacing: 1px;
+        margin-bottom: 1px;
+      }
+      .event-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff8e1;
+        line-height: 1.3;
+      }
+
+      /* Day Cards */
+      .day-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .day-card {
+        border-radius: 8px;
+        padding: 8px 10px;
+        border: 1.5px solid;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        flex: 1;
+      }
+      .day-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+      }
+      .day-card.red {
+        background: linear-gradient(160deg, #5a0000, #8b0000, #6a0000);
+        border-color: #ff6b6b;
+      }
+      .day-card.red::before {
+        background: linear-gradient(90deg, #ff0000, #ff6b6b, #ff0000);
+      }
+      .day-card.yellow {
+        background: linear-gradient(160deg, #4a2a00, #7a4a00, #5a3500);
+        border-color: #ffcc44;
+      }
+      .day-card.yellow::before {
+        background: linear-gradient(90deg, #ffaa00, #ffdd44, #ffaa00);
+      }
+      .day-card.pink {
+        background: linear-gradient(160deg, #4a0022, #7a003a, #5a0028);
+        border-color: #ff99bb;
+      }
+      .day-card.pink::before {
+        background: linear-gradient(90deg, #ff3377, #ff99bb, #ff3377);
+      }
+
+      .day-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .day-num {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .day-card.red .day-num {
+        color: #ffbbbb;
+      }
+      .day-card.yellow .day-num {
+        color: #ffee99;
+      }
+      .day-card.pink .day-num {
+        color: #ffccdd;
+      }
+      .day-badge {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff8e1;
+      }
+
+      .day-items {
+        font-size: 14px;
+        color: #ffffff;
+        line-height: 1.6;
+        font-weight: 500;
+      }
+
+      /* Footer */
+      .poster-footer {
+        text-align: center;
+        padding: 6px 0 4px;
+        border-top: 1px solid rgba(218, 165, 32, 0.4);
+      }
+      .footer-swastik {
+        font-size: 18px;
+        color: #daa520;
+        margin: 0 8px;
+      }
+      .footer-text {
+        font-size: 11px;
+        color: #5a2a00;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .jai-text {
+        font-size: 14px;
+        font-weight: 700;
+        color: #8b1a1a;
+        margin-top: 2px;
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="poster">
+      <div class="lotus-bg"></div>
+      <div class="content">
+        <!-- BAPS Header -->
+        <div class="baps-header">
+          <div class="baps-logo-text">✦ BAPS Swaminarayan Sanstha ✦</div>
+        </div>
+
+        <!-- TOP SECTION: circles + image + title -->
+        <div class="top-section">
+          <!-- 5 circles vertical -->
+          <div class="circles-col">
+            <div class="circle-frame">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpIcsAigRBQk4dAexBxHYj4AK88LOLbRgBGN0T9YBx8u04VpuLjnxRKP3M876yU-Y1lCmwr4Qoa3EM3UMtU6IcGV8Gu7b4hqb7NKNzqSU&s=10"
+                alt="Bhagatji Maharaj"
+              />
+            </div>
+            <div class="circle-frame">
+              <img
+                src="https://www.baps.org/Data/Sites/1/Media/staticpageimages/04-pujamurti-shashtriji-maharaj.jpg"
+                alt="Shashtriji Maharaj"
+              />
+            </div>
+            <div class="circle-frame">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6W1WDFQ5TuN5RIxgjbqDTdnLYgeUywmpTLw&s"
+                alt="Yogiji Maharaj"
+              />
+            </div>
+            <div class="circle-frame">
+              <img
+                src="https://i.pinimg.com/originals/5f/3f/67/5f3f6738832a98baaa4baeaab8670b6f.jpg"
+                alt="Pramukh Swami Maharaj"
+              />
+            </div>
+            <div class="circle-frame">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Mahant_Swami_Maharaj.jpg"
+                alt="Mahant Swami Maharaj"
+              />
+            </div>
+          </div>
+
+          <!-- Right: image + title stacked -->
+          <div class="top-right">
+            <img
+              src="https://www.baps.org/Data/Sites/1/Media/GalleryImages/21686/WebImages/Akshar_Purushottam_Darshan_Mukhpath_Mahotsav_Gadhada_01.jpg"
+              alt="BAPS Mandir"
+              class="top-main-img"
+              onerror="this.style.background='linear-gradient(135deg,#fff8e1,#ffd070)'; this.style.display='block';"
+            />
+            <div class="poster-title">
+              <div class="title-ornament">
+                <span></span><span class="lotus-icon">🪷</span><span></span>
+              </div>
+              <span class="main-title">મહિલા પારાયણ</span>
+              <span class="title-year">૨૦૨૬</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="gold-divider">
+          <div class="line"></div>
+          <div class="diamond"></div>
+          <div class="diamond"></div>
+          <div class="diamond"></div>
+          <div class="line"></div>
+        </div>
+
+        <!-- Anand -->
+        <div class="anand-text">આનંદો..... આનંદો..... આનંદો.....</div>
+
+        <!-- Announcement -->
+        <div class="announcement-box">
+          <p class="announcement-text">
+            આપ સહુને ખૂબ જ આનંદ સાથે જણાવવાનું છે કે ભગવાન સ્વામિનારાયણ અને
+            પ્રગટ ગુરુહરિ મહંતસ્વામી મહારાજની કૃપાથી આ વર્ષે...
+            <strong>વિક્રોલી</strong>
+            ના આંગણે ૩ દિવસીય પારાયણનું આયોજન કરવામાં આવ્યું છે.
+          </p>
+          <p class="invitation-text">
+            સહુને નમ્ર વિનંતી છે કે પારાયણનો લાભ લેવા અવશ્ય પધારશો.
+          </p>
+        </div>
+
+        <!-- BOTTOM: event details + day cards side by side -->
+        <div class="bottom-section">
+          <!-- Event Details -->
+          <div class="event-details-box">
+            <div class="event-detail-row">
+              <div class="event-icon">📅</div>
+              <div>
+                <span class="event-label">તારીખ</span>
+                <span class="event-value">૧૦, ૧૧, ૧૨ જૂન ૨૦૨૬</span>
+              </div>
+            </div>
+            <div class="event-detail-row">
+              <div class="event-icon">🕓</div>
+              <div>
+                <span class="event-label">સમય</span>
+                <span class="event-value">સાંજે ૪:૦૦ થી ૬:૦૦</span>
+              </div>
+            </div>
+            <div class="event-detail-row">
+              <div class="event-icon">📍</div>
+              <div>
+                <span class="event-label">સ્થળ</span>
+                <span class="event-value"
+                  >શિવ સેના શાખા, ટાગોર નગર, વિક્રોલી (પૂર્વ)</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Day Cards vertical -->
+          <div class="day-cards">
+            <div class="day-card red">
+              <div class="day-header">
+                <span class="day-num">દિવસ ૧</span>
+                <span class="day-badge">🔴 લાલ</span>
+              </div>
+              <div class="day-items">
+                ૧) વિવેકી પ્રાણી કર વિચાર &nbsp;|&nbsp; ૨) રાધાબાઈ
+              </div>
+            </div>
+            <div class="day-card yellow">
+              <div class="day-header">
+                <span class="day-num">દિવસ ૨</span>
+                <span class="day-badge">🟡 પીળો / નારંગી</span>
+              </div>
+              <div class="day-items">
+                ૧) સમૂહ ભોજન સમૂહ પ્રાર્થના &nbsp;|&nbsp; ૨) લખુ ચારણ
+              </div>
+            </div>
+            <div class="day-card pink">
+              <div class="day-header">
+                <span class="day-num">દિવસ ૩</span>
+                <span class="day-badge">🌸 ગુલાબી</span>
+              </div>
+              <div class="day-items">
+                ૧) સવળો વિચાર &nbsp;|&nbsp; ૨) લક્ષ્મીરામ ની શ્રદ્ધા
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="gold-divider">
+          <div class="line"></div>
+          <div class="diamond"></div>
+          <div class="line"></div>
+        </div>
+        <div class="poster-footer">
+          <div>
+            <span class="footer-swastik">卐</span>
+            <span class="footer-text">Jai Swaminarayan</span>
+            <span class="footer-swastik">卐</span>
+          </div>
+          <div class="jai-text">🙏 જય સ્વામિનારાયણ 🙏</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
